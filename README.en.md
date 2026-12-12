@@ -12,7 +12,7 @@ I wanted to know which routes carry the most passengers and cargo in Colombia, w
 Between 2022 and 2025 domestic passengers went from 32.7 to 32.9 million: only 0.4% more. International passengers went from 15.2 to 24.7 million, 61.9% more. International traffic is now 42.9% of all passengers, up from 31.8% in 2022. Note: in the first half of 2026 domestic traffic did grow, 6.1% compared with the same half of 2025. We'll see if it holds.
 
 **2. When Viva Air and Ultra Air stopped flying, Avianca and LATAM took the market. Then JetSMART arrived.**
-In 2022 Viva and Ultra had 24.7% of domestic passengers. In the data, Viva reports until February 2023 and Ultra until March. That year Avianca and LATAM (with their subsidiaries) went from 62.3% to 77.9%. The HHI concentration index rose from 2,483 to 3,219, and above 2,500 a market is considered highly concentrated. By 2025 JetSMART had 13.5%, Avianca and LATAM were down to 68.7% and the HHI was 2,738.
+In 2022 Viva and Ultra had 24.7% of domestic passengers. In the data, Viva reports until February 2023 and Ultra until March. From 2022 to 2023, Avianca and LATAM (with their subsidiaries) went from 62.3% to 77.9%. The HHI concentration index rose from 2,483 to 3,219, and above 2,500 a market is considered highly concentrated. By 2025 JetSMART had 13.5%, Avianca and LATAM were down to 68.7% and the HHI was 2,738.
 
 **3. Almost everything goes through Bogotá, but the routes that are growing don't.**
 69.5% of domestic passengers in 2025 flew a route that starts or ends at El Dorado. Note: Aerocivil counts passengers per flight leg, so someone flying from Cali to Cartagena with a stop in Bogotá counts on both legs. The biggest route is Bogotá - Medellín, with 4.0 million passengers in 2025. On point-to-point routes (for example Medellín - Cartagena or Cali - Cartagena), Viva was the biggest airline: in 2022 it carried 31.7% of their passengers, almost a third. Those routes fell 20.4% between 2022 and 2024. In 2025 they grew 5.2%, while Bogotá routes fell 3.8%.
@@ -49,7 +49,7 @@ Full dashboard as PDF: [docs/tablero.pdf](docs/tablero.pdf). The DAX measures ca
 
 ## Where the data comes from
 
-Unidad Administrativa Especial de Aeronáutica Civil (Aerocivil), published on datos.gov.co under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/):
+Data from the Unidad Administrativa Especial de Aeronáutica Civil (Aerocivil), published on datos.gov.co under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/):
 
 - [Commercial Air Transport: Origin-Destination Traffic](https://www.datos.gov.co/d/gb6w-ynu4) (`gb6w-ynu4`): 478,010 rows. Airline, month, origin and destination airport, domestic or international, passengers and cargo plus mail in kilos.
 - [Air Transport: Traffic by Aircraft Type](https://www.datos.gov.co/d/djjf-g4q4) (`djjf-g4q4`): 216,599 rows. The same by aircraft type, with flights, hours and seats offered. Load factor comes from here.
@@ -123,9 +123,9 @@ To open the dashboard: Power BI Desktop (free). Open `powerbi/vuelos-colombia.pb
 
 First I cleaned it with SQL, in DuckDB. There were cities written two ways, rows with no passengers and airlines with several names. I left automated tests that compare my totals with the source, so I know I didn't lose or invent anything.
 
-Three things stood out. One, since 2022 the domestic market is flat and all the growth is international. Two, when Viva Air and Ultra Air left in 2023, Avianca and LATAM went from 62% to 78% of domestic passengers, and the routes that don't go through Bogotá dropped. JetSMART is winning part of that back. Three, cargo is almost all international, almost half of it flies Bogotá - Miami and it peaks in April.
+Three things stood out. One, since 2022 the domestic market is flat and all the growth is international. Two, when Viva Air and Ultra Air left in 2023, Avianca and LATAM went from 62% to 78% of domestic passengers, and the routes that don't go through Bogotá dropped. JetSMART is winning part of that back. Three, cargo is almost all international, almost half of that international cargo flies Bogotá - Miami and it peaks in April.
 
-All of that is in a five-page Power BI dashboard, one page per question. If this were an airline or an airport, I'd use it to plan capacity and staff by season."
+All of that is in a six-page Power BI dashboard: five analysis pages, one per question, plus a control page. If I worked at an airline or an airport, I'd use it to plan capacity and staff by season."
 
 ## License
 

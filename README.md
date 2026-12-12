@@ -12,10 +12,10 @@ Quería saber qué rutas mueven más pasajeros y carga en Colombia, en qué mese
 Entre 2022 y 2025 los pasajeros nacionales pasaron de 32,7 a 32,9 millones: apenas 0,4 % más. Los internacionales pasaron de 15,2 a 24,7 millones, un 61,9 % más. Por eso lo internacional ya es el 42,9 % de los pasajeros, cuando en 2022 era el 31,8 %. Ojo: en el primer semestre de 2026 lo nacional sí creció, 6,1 % contra el mismo semestre de 2025. Habrá que ver si se sostiene.
 
 **2. Cuando Viva Air y Ultra Air dejaron de volar, Avianca y LATAM se quedaron con el mercado. Después llegó JetSMART.**
-En 2022 Viva y Ultra tenían el 24,7 % de los pasajeros nacionales. En los datos, Viva reporta hasta febrero de 2023 y Ultra hasta marzo. Ese año Avianca y LATAM (con sus filiales) pasaron del 62,3 % al 77,9 %. El índice de concentración HHI subió de 2.483 a 3.219, y por encima de 2.500 un mercado se considera muy concentrado. En 2025 JetSMART ya tenía el 13,5 %, Avianca y LATAM bajaron a 68,7 % y el HHI quedó en 2.738.
+En 2022 Viva y Ultra tenían el 24,7 % de los pasajeros nacionales. En los datos, Viva reporta hasta febrero de 2023 y Ultra hasta marzo. De 2022 a 2023, Avianca y LATAM (con sus filiales) pasaron del 62,3 % al 77,9 %. El índice de concentración HHI subió de 2.483 a 3.219, y por encima de 2.500 un mercado se considera muy concentrado. En 2025 JetSMART ya tenía el 13,5 %, Avianca y LATAM bajaron a 68,7 % y el HHI quedó en 2.738.
 
 **3. Casi todo pasa por Bogotá, pero las rutas que crecen no pasan por allá.**
-El 69,5 % de los pasajeros nacionales de 2025 volaron en una ruta que empieza o termina en El Dorado. Ojo: Aerocivil cuenta pasajeros por tramo de vuelo, así que quien va de Cali a Cartagena con escala en Bogotá cuenta en los dos tramos. La ruta más grande es Bogotá - Medellín, con 4,0 millones de pasajeros en 2025. En las rutas punto a punto (por ejemplo Medellín - Cartagena o Cali - Cartagena), Viva era la aerolínea más grande: en 2022 llevaba el 31,7 % de sus pasajeros, casi un tercio. Esas rutas cayeron 20,4 % entre 2022 y 2024. En 2025 crecieron 5,2 %, mientras las rutas de Bogotá cayeron 3,8 %.
+El 69,5 % de los pasajeros nacionales de 2025 volaron en una ruta que empieza o termina en El Dorado. Ojo: Aerocivil cuenta pasajeros por tramo de vuelo, así que quien va de Cali a Cartagena con escala en Bogotá cuenta en los dos tramos. La ruta más grande es Bogotá - Medellín, con 4,0 millones de pasajeros en 2025. En las rutas punto a punto (por ejemplo Medellín - Cartagena o Cali - Cartagena), Viva era la aerolínea más grande: en 2022 llevaba el 31,7 % de sus pasajeros. Esas rutas cayeron 20,4 % entre 2022 y 2024. En 2025 crecieron 5,2 %, mientras las rutas de Bogotá cayeron 3,8 %.
 
 **4. Diciembre es el mes más fuerte y febrero el más flojo.**
 Con un índice donde 100 es un mes normal, en vuelos nacionales diciembre marca 110,7 y febrero 88,4 (promedio de 2022 a 2025). O sea, en diciembre se mueve un 25 % más de pasajeros que en febrero. Julio y agosto son la segunda temporada alta. Si yo tuviera que planear capacidad o personal, ahí es donde me fijaría primero.
@@ -49,7 +49,7 @@ El tablero completo en PDF: [docs/tablero.pdf](docs/tablero.pdf). Las medidas DA
 
 ## De dónde salen los datos
 
-Unidad Administrativa Especial de Aeronáutica Civil (Aerocivil), publicados en datos.gov.co con licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es):
+Datos de la Unidad Administrativa Especial de Aeronáutica Civil (Aerocivil), publicados en datos.gov.co con licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es):
 
 - [Transporte Aéreo Comercial: Tráfico Origen-Destino](https://www.datos.gov.co/d/gb6w-ynu4) (`gb6w-ynu4`): 478.010 filas. Aerolínea, mes, aeropuerto de origen y de destino, nacional o internacional, pasajeros y carga más correo en kilos.
 - [Transporte Aéreo: Tráfico por Equipo](https://www.datos.gov.co/d/djjf-g4q4) (`djjf-g4q4`): 216.599 filas. Lo mismo por tipo de avión, con vuelos, horas y sillas ofrecidas. De aquí sale la ocupación.
@@ -113,7 +113,7 @@ Para abrir el tablero: Power BI Desktop (gratis). Abre `powerbi/vuelos-colombia.
 
 - Los datos no traen tarifas, retrasos ni cancelaciones. No se puede saber si una ruta es rentable ni qué tan puntual es una aerolínea.
 - Tampoco dicen qué tipo de carga se mueve. La relación entre el pico de abril y las flores es una hipótesis.
-- Las rutas son entre aeropuertos. Un pasajero que va de Cali a Madrid por Bogotá puede quedar como dos trayectos.
+- Las rutas son entre aeropuertos. Un pasajero que va de Cali a Madrid por Bogotá puede quedar como dos tramos.
 - El pronóstico es simple a propósito. Un modelo con tendencia o con más años serviría mejor para lo internacional.
 - El mapa no tiene fondo con el contorno del país. El mapa de Power BI (Azure Maps) pide iniciar sesión con una cuenta, así que usé un gráfico de dispersión con la latitud y la longitud de cada aeropuerto. Se lee igual y lo puede abrir cualquiera. El recuadro muestra solo la Colombia continental: con San Andrés, que queda muy al oeste, los nombres de la costa se montaban unos sobre otros.
 
@@ -123,9 +123,9 @@ Para abrir el tablero: Power BI Desktop (gratis). Abre `powerbi/vuelos-colombia.
 
 Primero los limpié con SQL, en DuckDB. Había ciudades escritas de dos formas, filas sin pasajeros y aerolíneas con varios nombres. Dejé pruebas automáticas que comparan mis totales con los de la fuente, así sé que no perdí ni inventé nada.
 
-Lo que más me llamó la atención fueron tres cosas. Uno, desde 2022 el mercado nacional está quieto y todo el crecimiento es internacional. Dos, cuando Viva Air y Ultra Air salieron en 2023, Avianca y LATAM pasaron de 62 % a 78 % de los pasajeros nacionales, y las rutas que no pasan por Bogotá se cayeron. JetSMART está recuperando parte de eso. Tres, la carga es casi toda internacional, casi la mitad va en la ruta Bogotá - Miami y tiene su pico en abril.
+Lo que más me llamó la atención fueron tres cosas. Uno, desde 2022 el mercado nacional está quieto y todo el crecimiento es internacional. Dos, cuando Viva Air y Ultra Air salieron en 2023, Avianca y LATAM pasaron de 62 % a 78 % de los pasajeros nacionales, y las rutas que no pasan por Bogotá se cayeron. JetSMART está recuperando parte de eso. Tres, la carga es casi toda internacional, casi la mitad de esa carga internacional va en la ruta Bogotá - Miami y tiene su pico en abril.
 
-Todo eso está en un tablero de Power BI de cinco páginas, una por pregunta. Si esto fuera una aerolínea o un aeropuerto, lo usaría para planear capacidad y personal por temporada."
+Todo eso está en un tablero de Power BI de seis páginas: cinco de análisis, una por pregunta, y una de control. Si trabajara en una aerolínea o un aeropuerto, lo usaría para planear capacidad y personal por temporada."
 
 ## Licencia
 
