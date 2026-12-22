@@ -117,16 +117,6 @@ To open the dashboard: Power BI Desktop (free). Open `powerbi/vuelos-colombia.pb
 - The forecast is simple on purpose. A model with trend or more years would work better for international.
 - The map has no country outline behind it. The Power BI map (Azure Maps) asks you to sign in with an account, so I used a scatter chart with each airport's latitude and longitude. It reads the same and anyone can open it. The frame shows only mainland Colombia: with San Andrés, far to the west, the names on the coast ended up on top of each other.
 
-## How to explain it in 2 minutes
-
-"I took the open data from Aerocivil: almost 700,000 rows of flights from 2020 to June 2026. The question was which routes, which months and which airlines move the country's people and cargo.
-
-First I cleaned it with SQL, in DuckDB. There were cities written two ways, rows with no passengers and airlines with several names. I left automated tests that compare my totals with the source, so I know I didn't lose or invent anything.
-
-Three things stood out. One, since 2022 the domestic market is flat and all the growth is international. Two, when Viva Air and Ultra Air left in 2023, Avianca and LATAM went from 62% to 78% of domestic passengers, and the routes that don't go through Bogotá dropped. JetSMART is winning part of that back. Three, cargo is almost all international, almost half of that international cargo flies Bogotá - Miami and it peaks in April.
-
-All of that is in a six-page Power BI dashboard: five analysis pages, one per question, plus a control page. If I worked at an airline or an airport, I'd use it to plan capacity and staff by season."
-
 ## License
 
 Code: MIT. Data: Aerocivil, CC BY-SA 4.0 ([datos/LICENSE.md](datos/LICENSE.md) and [resultados/LICENSE.md](resultados/LICENSE.md)). The MIT license does not cover the data.

@@ -117,16 +117,6 @@ Para abrir el tablero: Power BI Desktop (gratis). Abre `powerbi/vuelos-colombia.
 - El pronóstico es simple a propósito. Un modelo con tendencia o con más años serviría mejor para lo internacional.
 - El mapa no tiene fondo con el contorno del país. El mapa de Power BI (Azure Maps) pide iniciar sesión con una cuenta, así que usé un gráfico de dispersión con la latitud y la longitud de cada aeropuerto. Se lee igual y lo puede abrir cualquiera. El recuadro muestra solo la Colombia continental: con San Andrés, que queda muy al oeste, los nombres de la costa se montaban unos sobre otros.
 
-## Cómo explicarlo en 2 minutos
-
-"Tomé los datos abiertos de la Aerocivil: casi 700.000 filas de vuelos de 2020 a junio de 2026. La pregunta era qué rutas, qué meses y qué aerolíneas mueven a la gente y a la carga del país.
-
-Primero los limpié con SQL, en DuckDB. Había ciudades escritas de dos formas, filas sin pasajeros y aerolíneas con varios nombres. Dejé pruebas automáticas que comparan mis totales con los de la fuente, así sé que no perdí ni inventé nada.
-
-Lo que más me llamó la atención fueron tres cosas. Uno, desde 2022 el mercado nacional está quieto y todo el crecimiento es internacional. Dos, cuando Viva Air y Ultra Air salieron en 2023, Avianca y LATAM pasaron de 62 % a 78 % de los pasajeros nacionales, y las rutas que no pasan por Bogotá se cayeron. JetSMART está recuperando parte de eso. Tres, la carga es casi toda internacional, casi la mitad de esa carga internacional va en la ruta Bogotá - Miami y tiene su pico en abril.
-
-Todo eso está en un tablero de Power BI de seis páginas: cinco de análisis, una por pregunta, y una de control. Si trabajara en una aerolínea o un aeropuerto, lo usaría para planear capacidad y personal por temporada."
-
 ## Licencia
 
 Código: MIT. Datos: Aerocivil, CC BY-SA 4.0 ([datos/LICENSE.md](datos/LICENSE.md) y [resultados/LICENSE.md](resultados/LICENSE.md)). La licencia MIT no cubre los datos.
