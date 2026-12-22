@@ -124,7 +124,19 @@ La nube confirmó los arreglos de la primera vuelta (41 de 41 pruebas, Viva 31,6
 
 Resultado: 41 pruebas pasan, el tablero sigue con **56 de 56 cifras iguales al SQL**, y el PDF y las capturas se exportaron otra vez con el filtro en 2025.
 
-## Pendiente
+## Tres conclusiones ajustadas (22-dic-2026)
 
-- Que Sergio vea el antes y el después y dé su «sí» para crear el repo en GitHub.
-- Ver las pruebas en verde en GitHub Actions.
+Una revisión de todo el portafolio encontró tres conclusiones que decían más de lo que muestran los datos. Las comprobé contra la base antes de cambiar.
+
+1. **El pronóstico perdía contra repetir el año anterior.** En julio a diciembre de 2025 el índice de temporada fallaba 3,4 % por mes en lo nacional y 12,0 % en lo internacional; repetir 2024, 1,9 % y 3,9 %; 2024 por el crecimiento de enero a junio, 2,2 % y 4,7 %. `sql/19_pronostico.sql` calcula ahora los tres y marca el de menor error en 2025. El pronóstico nacional de julio a diciembre de 2026 pasa de 18,2 a 17,3 millones. También probé 2023 y 2024: en lo nacional gana el que suma el crecimiento (6,0 % y 4,7 % contra 10,1 % y 10,8 %), que da 18,4 millones. Por eso el README lo da como un rango.
+2. **La temporada no tenía en cuenta los días del mes.** `sql/12_temporadas.sql` trae ahora el índice por día. Diciembre supera a febrero en 14 %, no en 25 %, y el mes más flojo por día es mayo (92,4); febrero queda noveno. Es en lo nacional: en lo internacional febrero sigue siendo el más flojo también por día (86,8).
+3. **«Las rutas que crecen no pasan por Bogotá» ya no se sostenía.** En el primer semestre de 2026 las de Bogotá también crecen (5,3 %), aunque menos que las demás (7,8 %). `sql/17_rutas_sin_bogota.sql` trae ahora ese semestre.
+
+Pruebas: 44 en verde (eran 41).
+
+## Pendiente en el tablero (hay que abrir Power BI)
+
+- Página 2: las etiquetas de abril salen al revés (90,4 sobre la línea nacional y 92,2 sobre la internacional; lo correcto es nacional 92,2). Varias se montan sobre las líneas.
+- Página 2: agregar el índice por día. Hoy muestra solo el del mes completo.
+- Página 3: la fila de EasyFly sale cortada, y el eje del HHI empieza en 2.400, así que el salto se ve más grande de lo que es.
+- Página 5: la etiqueta «Carga y correo» sale cortada por debajo.
