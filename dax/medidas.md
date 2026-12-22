@@ -114,7 +114,7 @@ DIVIDE ( [Pasajeros nacionales], CALCULATE ( [Pasajeros nacionales], REMOVEFILTE
 
 ### HHI nacional
 
-Índice de Herfindahl-Hirschman: suma de las participaciones al cuadrado (de 0 a 10.000). Más de 2.500 es un mercado muy concentrado. Se calcula por grupo empresarial.
+Índice de Herfindahl-Hirschman: suma de las participaciones al cuadrado (de 0 a 10.000). Más de 1.800 es un mercado muy concentrado (guía de Estados Unidos, 2023). Se calcula por grupo empresarial.
 
 Formato: `#,0`
 

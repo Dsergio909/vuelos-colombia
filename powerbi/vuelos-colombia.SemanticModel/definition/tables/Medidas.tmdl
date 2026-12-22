@@ -61,7 +61,7 @@ table Medidas
 		displayFolder: Aerolíneas
 		lineageTag: 615203da-9f92-5d39-ae4c-1b1169f488b5
 
-	/// Índice de Herfindahl-Hirschman: suma de las participaciones al cuadrado (de 0 a 10.000). Más de 2.500 es un mercado muy concentrado. Se calcula por grupo empresarial.
+	/// Índice de Herfindahl-Hirschman: suma de las participaciones al cuadrado (de 0 a 10.000). Más de 1.800 es un mercado muy concentrado (guía de Estados Unidos, 2023). Se calcula por grupo empresarial.
 	measure 'HHI nacional' =
 			SUMX (
 			    VALUES ( Aerolineas[Grupo empresarial] ),

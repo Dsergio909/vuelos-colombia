@@ -186,7 +186,7 @@ RETURN
      "DIVIDE ( [Pasajeros nacionales], CALCULATE ( [Pasajeros nacionales], REMOVEFILTERS ( Aerolineas ) ) )"),
     ("Aerolíneas", "HHI nacional", "#,0",
      "Índice de Herfindahl-Hirschman: suma de las participaciones al cuadrado (de 0 a 10.000). "
-     "Más de 2.500 es un mercado muy concentrado. Se calcula por grupo empresarial.",
+     "Más de 1.800 es un mercado muy concentrado (guía de Estados Unidos, 2023). Se calcula por grupo empresarial.",
      """SUMX (
     VALUES ( Aerolineas[Grupo empresarial] ),
     VAR s =

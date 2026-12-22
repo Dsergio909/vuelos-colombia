@@ -3,7 +3,8 @@
 -- el reparto cuando Viva Air (feb-2023) y Ultra Air (mar-2023) dejaron de volar?
 -- Participacion = pasajeros de la aerolinea / pasajeros nacionales del año.
 -- HHI (indice de Herfindahl-Hirschman): suma de participaciones al cuadrado.
--- Por encima de 2.500 se considera un mercado muy concentrado.
+-- Por encima de 1.800 se considera un mercado muy concentrado (guia de fusiones de
+-- Estados Unidos, 2023; la de 2010 decia 2.500).
 
 with por_grupo as (
     select anio, grupo, sum(pasajeros) as pasajeros
