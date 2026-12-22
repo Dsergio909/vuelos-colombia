@@ -104,3 +104,6 @@ def test_el_pronostico_elegido_es_el_de_menor_error_en_tres_anios(resultado):
         assert elegido == {min((igual, crecimiento), key=lambda m: error(trafico, m, 2023, 2024, 2025))}
         # Lo que cuenta el README: en 2025 la primera version perdio contra repetir el año
         assert error(trafico, igual, 2025) < error(trafico, crecimiento, 2025) < error(trafico, indice, 2025)
+        # En que años le gana a repetir el año: en lo internacional, solo en 2023
+        gana = [a for a in (2023, 2024, 2025) if error(trafico, crecimiento, a) < error(trafico, igual, a)]
+        assert gana == ([2023, 2024] if trafico == "Nacional" else [2023])
