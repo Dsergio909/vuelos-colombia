@@ -24,15 +24,20 @@ Con un índice donde 100 es un mes normal, en vuelos nacionales diciembre marca 
 El 85,1 % de las toneladas de 2025 fueron de vuelos internacionales. Solo la ruta Bogotá - Miami llevó el 47,5 % de esa carga internacional. La carga que sale de Colombia tiene su pico en abril, con un índice de 126,6. Los datos no dicen qué se lleva, pero el pico coincide con la temporada de flores del Día de la Madre. Eso queda como hipótesis, no como dato.
 
 **Un pronóstico simple para el segundo semestre de 2026.**
-Mi primera versión usaba el índice de temporada de los tres años anteriores y lo real de enero a junio. Me faltaba compararla con lo más fácil: repetir el año anterior. Probé tres métodos con julio a diciembre de 2025, como si no supiera qué iba a pasar, y el mío perdió. Este es el error promedio por mes:
+Mi primera versión usaba el índice de temporada de los tres años anteriores. La comparé con lo más fácil, repetir el año anterior, y en 2025 perdió. Pero un solo año es poca evidencia, así que probé también con 2023 y 2024, como si no supiera qué iba a pasar. Con los tres años ganó otro método: tomar el año anterior y multiplicarlo por lo que creció de enero a junio. Este es el error promedio por mes, de julio a diciembre:
 
-| Método | Nacional | Internacional |
-|---|---|---|
-| Repetir el año anterior | **1,9 %** | **3,9 %** |
-| Año anterior por lo que creció enero a junio | 2,2 % | 4,7 % |
-| Índice de temporada (mi primera versión) | 3,4 % | 12,0 % |
+| Tráfico y método | 2023 | 2024 | 2025 | Promedio |
+|---|---|---|---|---|
+| Nacional: repetir el año anterior | 10,1 % | 10,8 % | 1,9 % | 7,6 % |
+| Nacional: año anterior por lo que creció | 6,0 % | 4,7 % | 2,2 % | **4,3 %** |
+| Nacional: índice de temporada | sin prueba | sin prueba | 3,4 % | |
+| Internacional: repetir el año anterior | 23,6 % | 10,7 % | 3,9 % | 12,7 % |
+| Internacional: año anterior por lo que creció | 2,7 % | 11,8 % | 4,7 % | **6,4 %** |
+| Internacional: índice de temporada | sin prueba | sin prueba | 12,0 % | |
 
-Me quedé con el de menor error. Con ese, julio a diciembre de 2026 da 17,3 millones de pasajeros nacionales, los mismos de 2025. Ojo: un solo año de prueba es poca evidencia. En lo nacional, en 2023 y 2024 ganó el segundo método (falló 6,0 % y 4,7 %, contra 10,1 % y 10,8 % de repetir el año), y ese da 18,4 millones. Por eso lo leo como un rango, de 17,3 a 18,4 millones, y no como una cifra segura. Para lo internacional no doy cifra: en 2024 esos dos métodos fallaron más de 10 %. El cálculo está en [sql/19_pronostico.sql](sql/19_pronostico.sql).
+El índice de temporada solo se puede probar con 2025, porque para 2023 y 2024 tendría que usar los años de la pandemia.
+
+Con el método que ganó, julio a diciembre de 2026 da 18,4 millones de pasajeros nacionales, 6,1 % más que los 17,3 millones de 2025. No es una cifra segura: en las pruebas falló 4,3 % por mes en promedio y 6,0 % en el peor año. Además son solo tres años, y 2023 y 2024 no fueron normales: Viva y Ultra dejaron de volar a comienzos de 2023, y los pasajeros nacionales de julio a diciembre cayeron 7,2 % ese año y subieron 12,1 % el siguiente. Para lo internacional no doy cifra: en 2024 este método falló 11,8 %, porque enero a junio creció 25,2 % y el resto del año solo 12,0 %. El cálculo está en [sql/19_pronostico.sql](sql/19_pronostico.sql).
 
 Un dato más: en vuelos nacionales regulares los aviones van llenos en un 81,5 % (2025), según las sillas ofrecidas que reporta Aerocivil. Si se suman los internacionales da 81,0 %, que es la cifra que muestra el tablero cuando no se filtra el tráfico.
 
@@ -80,7 +85,7 @@ Los datos derivados de este repo (la copia en `datos/fuente/`, los CSV de `resul
 1. **Datos:** un script baja los dos conjuntos por la API de datos.gov.co (sin clave, en páginas de 50.000 filas, con reintentos) y comprueba que llegaron todas las filas.
 2. **Limpieza en SQL (DuckDB):** tipos, 52 filas sin pasajeros que cuento como 0 y dejo marcadas, ciudades escritas de dos formas ("CALI" y "SANTIAGO DE CALI"), una misma aerolínea con varios nombres y rutas sin dirección (Bogotá - Medellín suma los dos sentidos).
 3. **Consultas:** 10 consultas de análisis en archivos `.sql` numerados y comentados (incluye un informe de calidad de datos y el pronóstico), con CTE y funciones de ventana (`rank`, `lag`, participaciones y acumulados).
-4. **Pruebas:** 44 pruebas que corren en GitHub Actions con cada cambio, y 4 más que se corren a mano y comparan contra la API en vivo (totales y licencia). Revisan que los totales por año cuadren con los que calcula la propia API, que la limpieza no pierda ni duplique filas y que cada cifra de este README salga de los datos.
+4. **Pruebas:** 46 pruebas que corren en GitHub Actions con cada cambio, y 4 más que se corren a mano y comparan contra la API en vivo (totales y licencia). Revisan que los totales por año cuadren con los que calcula la propia API, que la limpieza no pierda ni duplique filas y que cada cifra de este README salga de los datos.
 5. **Power BI:** Power Query lee la misma copia y la limpia con los mismos pasos. Encima van las medidas DAX y las seis páginas.
 
 El plan y las preguntas los definí yo. El código lo escribió Claude (IA) y yo revisé cada cifra contra la fuente.
@@ -122,7 +127,7 @@ Para abrir el tablero: Power BI Desktop (gratis). Abre `powerbi/vuelos-colombia.
 - Los datos no traen tarifas, retrasos ni cancelaciones. No se puede saber si una ruta es rentable ni qué tan puntual es una aerolínea.
 - Tampoco dicen qué tipo de carga se mueve. La relación entre el pico de abril y las flores es una hipótesis.
 - Las rutas son entre aeropuertos. Un pasajero que va de Cali a Madrid por Bogotá puede quedar como dos tramos.
-- El pronóstico es simple y solo lo pude probar con tres años (2023 a 2025), que todavía traen la recuperación de la pandemia y la salida de Viva y Ultra. Para lo internacional habría que buscar otro método.
+- El pronóstico es simple y solo lo pude probar con tres años (2023 a 2025). Para lo internacional habría que buscar otro método.
 - El mapa no tiene fondo con el contorno del país. El mapa de Power BI (Azure Maps) pide iniciar sesión con una cuenta, así que usé un gráfico de dispersión con la latitud y la longitud de cada aeropuerto. Se lee igual y lo puede abrir cualquiera. El recuadro muestra solo la Colombia continental: con San Andrés, que queda muy al oeste, los nombres de la costa se montaban unos sobre otros.
 
 ## Licencia

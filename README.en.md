@@ -24,15 +24,20 @@ With an index where 100 is a normal month, December scores 110.7 on domestic fli
 85.1% of the tonnes in 2025 flew on international flights. The Bogotá - Miami route alone carried 47.5% of that international cargo. Cargo leaving Colombia peaks in April, with an index of 126.6. The data doesn't say what is shipped, but the peak matches the flower season before Mother's Day. That's a hypothesis, not a fact from the data.
 
 **A simple forecast for the second half of 2026.**
-My first version used the seasonal index of the three previous years and the actual January to June numbers. What I hadn't done was compare it with the easiest option: repeating the previous year. I tested three methods on July to December 2025, as if I didn't know what happened, and mine lost. This is the average error per month:
+My first version used the seasonal index of the three previous years. I compared it with the easiest option, repeating the previous year, and in 2025 it lost. But a single year is little evidence, so I also tested 2023 and 2024, as if I didn't know what happened. Over the three years another method won: take the previous year and multiply it by the January to June growth. This is the average error per month, from July to December:
 
-| Method | Domestic | International |
-|---|---|---|
-| Repeat the previous year | **1.9%** | **3.9%** |
-| Previous year times January to June growth | 2.2% | 4.7% |
-| Seasonal index (my first version) | 3.4% | 12.0% |
+| Traffic and method | 2023 | 2024 | 2025 | Average |
+|---|---|---|---|---|
+| Domestic: repeat the previous year | 10.1% | 10.8% | 1.9% | 7.6% |
+| Domestic: previous year times growth | 6.0% | 4.7% | 2.2% | **4.3%** |
+| Domestic: seasonal index | not tested | not tested | 3.4% | |
+| International: repeat the previous year | 23.6% | 10.7% | 3.9% | 12.7% |
+| International: previous year times growth | 2.7% | 11.8% | 4.7% | **6.4%** |
+| International: seasonal index | not tested | not tested | 12.0% | |
 
-I kept the one with the lowest error. With it, July to December 2026 gives 17.3 million domestic passengers, the same as 2025. Note: a single test year is little evidence. For domestic, in 2023 and 2024 the second method won (it was off by 6.0% and 4.7%, against 10.1% and 10.8% for repeating the year), and that one gives 18.4 million. So I read it as a range, from 17.3 to 18.4 million, not as a sure number. I don't give a number for international: in 2024 those two methods were off by more than 10%. The calculation is in [sql/19_pronostico.sql](sql/19_pronostico.sql).
+The seasonal index can only be tested on 2025, because for 2023 and 2024 it would have to use the pandemic years.
+
+With the method that won, July to December 2026 gives 18.4 million domestic passengers, 6.1% more than the 17.3 million of 2025. It's not a sure number: in the tests it was off by 4.3% per month on average and by 6.0% in the worst year. Also, it's only three years, and 2023 and 2024 weren't normal: Viva and Ultra stopped flying in early 2023, and domestic passengers from July to December fell 7.2% that year and rose 12.1% the next. I don't give a number for international: in 2024 this method was off by 11.8%, because January to June grew 25.2% and the rest of the year only 12.0%. The calculation is in [sql/19_pronostico.sql](sql/19_pronostico.sql).
 
 One more: on regular domestic flights planes are 81.5% full (2025), based on the seats offered that Aerocivil reports. Adding international flights gives 81.0%, which is the number the dashboard shows when traffic isn't filtered.
 
@@ -80,7 +85,7 @@ Derived data in this repo (the copy in `datos/fuente/`, the CSVs in `resultados/
 1. **Data:** a script downloads both datasets from the datos.gov.co API (no key, 50,000 rows per page, with retries) and checks that every row arrived.
 2. **Cleaning in SQL (DuckDB):** types, 52 rows with no passengers that I count as 0 and flag, cities written two ways ("CALI" and "SANTIAGO DE CALI"), one airline with several names, and routes without direction (Bogotá - Medellín adds both ways).
 3. **Queries:** 10 analysis queries in numbered, commented `.sql` files (including a data quality report and the forecast), with CTEs and window functions (`rank`, `lag`, shares and running totals).
-4. **Tests:** 44 tests that run on GitHub Actions on every change, plus 4 that run on demand against the live API (totals and license). They check that yearly totals match the ones the API itself calculates, that cleaning doesn't lose or duplicate rows and that every number in this README comes from the data.
+4. **Tests:** 46 tests that run on GitHub Actions on every change, plus 4 that run on demand against the live API (totals and license). They check that yearly totals match the ones the API itself calculates, that cleaning doesn't lose or duplicate rows and that every number in this README comes from the data.
 5. **Power BI:** Power Query reads the same copy and cleans it with the same steps. DAX measures and the six pages go on top.
 
 I defined the plan and the questions. The code was written by Claude (AI) and I checked every number against the source.
@@ -122,7 +127,7 @@ To open the dashboard: Power BI Desktop (free). Open `powerbi/vuelos-colombia.pb
 - The data has no fares, delays or cancellations. You can't tell if a route is profitable or how punctual an airline is.
 - It doesn't say what kind of cargo is shipped either. The link between the April peak and flowers is a hypothesis.
 - Routes are between airports. A passenger flying Cali to Madrid through Bogotá may show up as two legs.
-- The forecast is simple and I could only test it on three years (2023 to 2025), which still carry the post-pandemic recovery and the exit of Viva and Ultra. For international I'd have to look for another method.
+- The forecast is simple and I could only test it on three years (2023 to 2025). For international I'd have to look for another method.
 - The map has no country outline behind it. The Power BI map (Azure Maps) asks you to sign in with an account, so I used a scatter chart with each airport's latitude and longitude. It reads the same and anyone can open it. The frame shows only mainland Colombia: with San Andrés, far to the west, the names on the coast ended up on top of each other.
 
 ## License

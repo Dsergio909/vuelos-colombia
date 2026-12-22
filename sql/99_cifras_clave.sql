@@ -36,6 +36,11 @@ error_pron as (
     select anio, trafico, metodo, avg(100.0 * abs(pronostico - real) / real) as mape
     from pronostico where real is not null group by all
 ),
+-- Pasajeros por semestre y su cambio contra el mismo semestre del año anterior
+semestres as (
+    select *, 100.0 * (pasajeros / lag(pasajeros) over (partition by trafico, semestre order by anio) - 1) as variacion
+    from (select anio, trafico, if(mes <= 6, 1, 2) as semestre, sum(pasajeros) as pasajeros from v_od group by all)
+),
 pron_2026 as (
     select metodo, elegido, sum(pronostico) / 1e6 as millones
     from pronostico where anio = 2026 and trafico = 'Nacional' group by all
@@ -134,19 +139,30 @@ f(clave, valor, decimales) as (
     union all select 'nacional_s1_2026_variacion_pct',
         100.0 * ((select sum(pasajeros) from v_od where trafico = 'Nacional' and anio = 2026 and mes <= 6)
                / (select sum(pasajeros) from v_od where trafico = 'Nacional' and anio = 2025 and mes <= 6) - 1), 1
-    union all select 'error_igual_nacional_2025_pct', (select mape from error_pron where anio = 2025 and trafico = 'Nacional' and metodo = 'Igual al año anterior'), 1
-    union all select 'error_crecimiento_nacional_2025_pct', (select mape from error_pron where anio = 2025 and trafico = 'Nacional' and metodo = 'Año anterior x crecimiento ene-jun'), 1
-    union all select 'error_indice_nacional_2025_pct', (select mape from error_pron where anio = 2025 and trafico = 'Nacional' and metodo = 'Indice de temporada'), 1
-    union all select 'error_igual_internacional_2025_pct', (select mape from error_pron where anio = 2025 and trafico = 'Internacional' and metodo = 'Igual al año anterior'), 1
-    union all select 'error_crecimiento_internacional_2025_pct', (select mape from error_pron where anio = 2025 and trafico = 'Internacional' and metodo = 'Año anterior x crecimiento ene-jun'), 1
-    union all select 'error_indice_internacional_2025_pct', (select mape from error_pron where anio = 2025 and trafico = 'Internacional' and metodo = 'Indice de temporada'), 1
     union all select 'error_igual_nacional_2023_pct', (select mape from error_pron where anio = 2023 and trafico = 'Nacional' and metodo = 'Igual al año anterior'), 1
-    union all select 'error_crecimiento_nacional_2023_pct', (select mape from error_pron where anio = 2023 and trafico = 'Nacional' and metodo = 'Año anterior x crecimiento ene-jun'), 1
     union all select 'error_igual_nacional_2024_pct', (select mape from error_pron where anio = 2024 and trafico = 'Nacional' and metodo = 'Igual al año anterior'), 1
+    union all select 'error_igual_nacional_2025_pct', (select mape from error_pron where anio = 2025 and trafico = 'Nacional' and metodo = 'Igual al año anterior'), 1
+    union all select 'error_igual_nacional_promedio_pct', (select avg(mape) from error_pron where trafico = 'Nacional' and metodo = 'Igual al año anterior'), 1
+    union all select 'error_crecimiento_nacional_2023_pct', (select mape from error_pron where anio = 2023 and trafico = 'Nacional' and metodo = 'Año anterior x crecimiento ene-jun'), 1
     union all select 'error_crecimiento_nacional_2024_pct', (select mape from error_pron where anio = 2024 and trafico = 'Nacional' and metodo = 'Año anterior x crecimiento ene-jun'), 1
+    union all select 'error_crecimiento_nacional_2025_pct', (select mape from error_pron where anio = 2025 and trafico = 'Nacional' and metodo = 'Año anterior x crecimiento ene-jun'), 1
+    union all select 'error_crecimiento_nacional_promedio_pct', (select avg(mape) from error_pron where trafico = 'Nacional' and metodo = 'Año anterior x crecimiento ene-jun'), 1
+    union all select 'error_indice_nacional_2025_pct', (select mape from error_pron where anio = 2025 and trafico = 'Nacional' and metodo = 'Indice de temporada'), 1
+    union all select 'error_igual_internacional_2023_pct', (select mape from error_pron where anio = 2023 and trafico = 'Internacional' and metodo = 'Igual al año anterior'), 1
+    union all select 'error_igual_internacional_2024_pct', (select mape from error_pron where anio = 2024 and trafico = 'Internacional' and metodo = 'Igual al año anterior'), 1
+    union all select 'error_igual_internacional_2025_pct', (select mape from error_pron where anio = 2025 and trafico = 'Internacional' and metodo = 'Igual al año anterior'), 1
+    union all select 'error_igual_internacional_promedio_pct', (select avg(mape) from error_pron where trafico = 'Internacional' and metodo = 'Igual al año anterior'), 1
+    union all select 'error_crecimiento_internacional_2023_pct', (select mape from error_pron where anio = 2023 and trafico = 'Internacional' and metodo = 'Año anterior x crecimiento ene-jun'), 1
+    union all select 'error_crecimiento_internacional_2024_pct', (select mape from error_pron where anio = 2024 and trafico = 'Internacional' and metodo = 'Año anterior x crecimiento ene-jun'), 1
+    union all select 'error_crecimiento_internacional_2025_pct', (select mape from error_pron where anio = 2025 and trafico = 'Internacional' and metodo = 'Año anterior x crecimiento ene-jun'), 1
+    union all select 'error_crecimiento_internacional_promedio_pct', (select avg(mape) from error_pron where trafico = 'Internacional' and metodo = 'Año anterior x crecimiento ene-jun'), 1
+    union all select 'error_indice_internacional_2025_pct', (select mape from error_pron where anio = 2025 and trafico = 'Internacional' and metodo = 'Indice de temporada'), 1
     union all select 'pronostico_nacional_s2_2026_millones', (select millones from pron_2026 where elegido), 1
-    union all select 'pronostico_nacional_s2_2026_con_crecimiento_millones',
-        (select millones from pron_2026 where metodo = 'Año anterior x crecimiento ene-jun'), 1
+    union all select 'nacional_s2_2025_millones', (select pasajeros / 1e6 from semestres where trafico = 'Nacional' and anio = 2025 and semestre = 2), 1
+    union all select 'nacional_s2_2023_variacion_pct', (select variacion from semestres where trafico = 'Nacional' and anio = 2023 and semestre = 2), 1
+    union all select 'nacional_s2_2024_variacion_pct', (select variacion from semestres where trafico = 'Nacional' and anio = 2024 and semestre = 2), 1
+    union all select 'internacional_s1_2024_variacion_pct', (select variacion from semestres where trafico = 'Internacional' and anio = 2024 and semestre = 1), 1
+    union all select 'internacional_s2_2024_variacion_pct', (select variacion from semestres where trafico = 'Internacional' and anio = 2024 and semestre = 2), 1
 )
 select clave, round(valor, decimales) as valor, decimales
 from f;

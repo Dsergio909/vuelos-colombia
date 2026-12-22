@@ -128,11 +128,11 @@ Resultado: 41 pruebas pasan, el tablero sigue con **56 de 56 cifras iguales al S
 
 Una revisión de todo el portafolio encontró tres conclusiones que decían más de lo que muestran los datos. Las comprobé contra la base antes de cambiar.
 
-1. **El pronóstico perdía contra repetir el año anterior.** En julio a diciembre de 2025 el índice de temporada fallaba 3,4 % por mes en lo nacional y 12,0 % en lo internacional; repetir 2024, 1,9 % y 3,9 %; 2024 por el crecimiento de enero a junio, 2,2 % y 4,7 %. `sql/19_pronostico.sql` calcula ahora los tres y marca el de menor error en 2025. El pronóstico nacional de julio a diciembre de 2026 pasa de 18,2 a 17,3 millones. También probé 2023 y 2024: en lo nacional gana el que suma el crecimiento (6,0 % y 4,7 % contra 10,1 % y 10,8 %), que da 18,4 millones. Por eso el README lo da como un rango.
+1. **El pronóstico perdía contra repetir el año anterior.** En julio a diciembre de 2025 el índice de temporada fallaba 3,4 % por mes en lo nacional y 12,0 % en lo internacional; repetir 2024, 1,9 % y 3,9 %. Primero elegí repetir el año, solo con 2025, y fue un error: ganaba por muy poco ese año y perdía por mucho en los otros. Con 2023, 2024 y 2025 gana el año anterior por lo que creció de enero a junio: 4,3 % en promedio contra 7,6 % en lo nacional, y 6,4 % contra 12,7 % en lo internacional. `sql/19_pronostico.sql` elige ahora con los tres años. El pronóstico nacional de julio a diciembre de 2026 pasa de 18,2 a 18,4 millones. Para lo internacional no doy cifra: en 2024 ese método falló 11,8 %.
 2. **La temporada no tenía en cuenta los días del mes.** `sql/12_temporadas.sql` trae ahora el índice por día. Diciembre supera a febrero en 14 %, no en 25 %, y el mes más flojo por día es mayo (92,4); febrero queda noveno. Es en lo nacional: en lo internacional febrero sigue siendo el más flojo también por día (86,8).
 3. **«Las rutas que crecen no pasan por Bogotá» ya no se sostenía.** En el primer semestre de 2026 las de Bogotá también crecen (5,3 %), aunque menos que las demás (7,8 %). `sql/17_rutas_sin_bogota.sql` trae ahora ese semestre.
 
-Pruebas: 44 en verde (eran 41).
+Pruebas: 46 en verde (eran 41).
 
 ## Pendiente en el tablero (hay que abrir Power BI)
 

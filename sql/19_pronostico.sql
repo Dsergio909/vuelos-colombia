@@ -12,8 +12,9 @@
 -- Primero se prueban con años que ya pasaron, como si no se supiera el resultado:
 -- los tres con 2025, y el 1 y el 2 tambien con 2023 y 2024 (el 3 no se puede: sus
 -- 3 años de base caerian en 2020 y 2021, deformados por la pandemia).
--- elegido = el metodo con menor error promedio por mes en 2025, por tipo de trafico.
--- Un solo año de prueba es poca evidencia: en lo nacional, en 2023 y 2024 gano el 2.
+-- elegido = el menor error promedio por mes en los tres años de prueba, por tipo de
+-- trafico, entre los metodos que se pueden probar en los tres (el 1 y el 2).
+-- Con 2025 solo ganaba el 1 por muy poco; en 2023 y 2024 el 1 falla mucho mas en lo nacional.
 
 create or replace table pronostico as
 with mensual as (
@@ -71,12 +72,17 @@ con_real as (
     from todos t
     left join mensual m on m.anio = t.objetivo and m.mes = t.mes and m.trafico = t.trafico
 ),
-prueba_2025 as (
-    select trafico, metodo,
-           rank() over (partition by trafico order by avg(abs(error))) as puesto
+prueba as (
+    select trafico, metodo, count(distinct objetivo) as anios, avg(abs(error)) as error_promedio
     from con_real
-    where objetivo = 2025
+    where objetivo between 2023 and 2025
     group by trafico, metodo
+),
+ganador as (
+    select trafico, arg_min(metodo, error_promedio) as metodo
+    from prueba
+    where anios = 3
+    group by trafico
 )
 select
     case when r.objetivo = 2026 then 'Pronostico 2026' else 'Prueba con ' || r.objetivo end as tipo,
@@ -84,12 +90,12 @@ select
     r.mes,
     r.trafico,
     r.metodo,
-    p.puesto = 1            as elegido,
+    r.metodo = g.metodo     as elegido,
     round(r.valor)          as pronostico,
     r.real,
     round(r.error, 1)       as error_pct
 from con_real r
-join prueba_2025 p using (trafico, metodo);
+join ganador g using (trafico);
 
 select * from pronostico
 order by anio, trafico desc, metodo, mes;

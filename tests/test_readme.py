@@ -33,6 +33,21 @@ def test_cifras_del_readme_salen_de_los_datos(resultado, archivo, idioma):
     assert not faltan, f"{archivo} no tiene estas cifras (o las tiene distintas): {faltan}"
 
 
+@pytest.mark.parametrize("archivo,idioma,nombres", [
+    ("README.md", "es", ("Nacional", "Internacional", "repetir el año anterior", "año anterior por lo que creció")),
+    ("README.en.md", "en", ("Domestic", "International", "repeat the previous year", "previous year times growth")),
+])
+def test_tabla_del_pronostico(resultado, archivo, idioma, nombres):
+    """Cada error va en su fila y su columna, no solo en algun lugar del texto."""
+    clave = {c: formato(v, d, idioma) + (" %" if idioma == "es" else "%") for c, v, d in cifras(resultado)}
+    texto = (RAIZ / archivo).read_text(encoding="utf-8").replace("**", "")
+    for trafico, nombre in zip(("nacional", "internacional"), nombres[:2]):
+        for metodo, titulo in zip(("igual", "crecimiento"), nombres[2:]):
+            celdas = [clave[f"error_{metodo}_{trafico}_{p}_pct"] for p in (2023, 2024, 2025, "promedio")]
+            fila = f"| {nombre}: {titulo} | " + " | ".join(celdas) + " |"
+            assert fila in texto, f"{archivo} no tiene: {fila}"
+
+
 def test_formato():
     assert formato(2483.0, 0, "es") == "2.483"
     assert formato(2483.0, 0, "en") == "2,483"

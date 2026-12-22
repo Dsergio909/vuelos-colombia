@@ -71,22 +71,21 @@ def test_las_rutas_sin_bogota_crecen_mas_rapido_desde_2025(resultado):
     assert var["Año completo", 2024, "Punto a punto"] < var["Año completo", 2024, "Pasa por Bogota"]  # antes no era asi
 
 
-def test_el_pronostico_elegido_es_el_de_menor_error_en_2025(resultado):
+def test_el_pronostico_elegido_es_el_de_menor_error_en_tres_anios(resultado):
+    """Se elige con los tres años de prueba: con 2025 solo ganaria repetir el año anterior."""
     filas = resultado("19")
 
-    def error(trafico, anio, metodo):
+    def error(trafico, metodo, *anios):
         e = [abs(f["pronostico"] - f["real"]) / f["real"] for f in filas
-             if (f["trafico"], f["anio"], f["metodo"]) == (trafico, anio, metodo)]
-        assert len(e) == 6
-        return sum(e) / 6
+             if f["trafico"] == trafico and f["metodo"] == metodo and f["anio"] in anios]
+        assert len(e) == 6 * len(anios)
+        return sum(e) / len(e)
 
-    metodos = {f["metodo"] for f in filas}
-    assert len(metodos) == 3
+    igual, crecimiento, indice = "Igual al año anterior", "Año anterior x crecimiento ene-jun", "Indice de temporada"
+    assert {f["metodo"] for f in filas} == {igual, crecimiento, indice}
+    assert {f["anio"] for f in filas if f["metodo"] == indice} == {2025, 2026}  # no se puede probar en los tres
     for trafico in ("Nacional", "Internacional"):
         elegido = {f["metodo"] for f in filas if f["elegido"] and f["trafico"] == trafico}
-        assert elegido == {min(metodos, key=lambda m: error(trafico, 2025, m))}
-    # Lo que el README advierte: con un solo año no basta. En 2023 y 2024 gano otro metodo en lo
-    # nacional, y en lo internacional los dos fallaron mas de 10 % en 2024.
-    igual, crecimiento = "Igual al año anterior", "Año anterior x crecimiento ene-jun"
-    assert all(error("Nacional", a, crecimiento) < error("Nacional", a, igual) for a in (2023, 2024))
-    assert all(error("Internacional", 2024, m) > 0.10 for m in (igual, crecimiento))
+        assert elegido == {min((igual, crecimiento), key=lambda m: error(trafico, m, 2023, 2024, 2025))}
+        # Lo que cuenta el README: en 2025 la primera version perdio contra repetir el año
+        assert error(trafico, igual, 2025) < error(trafico, crecimiento, 2025) < error(trafico, indice, 2025)
