@@ -53,3 +53,40 @@ def test_ocupacion_entre_0_y_100(resultado):
 def test_todos_los_controles_de_calidad_pasan(resultado):
     malos = [f["control"] for f in resultado("20") if f["estado"] != "Pasa"]
     assert not malos, malos
+
+
+def test_por_dia_febrero_no_es_el_mes_mas_flojo(resultado):
+    """El README dice que en lo nacional febrero sale ultimo solo porque tiene menos dias."""
+    filas = {f["mes"]: f for f in resultado("12") if f["trafico"] == "Nacional"}
+    assert filas[12]["puesto"] == 1 and filas[2]["puesto"] == 12          # mes completo
+    por_dia = sorted(filas, key=lambda m: filas[m]["puesto_por_dia"])
+    assert por_dia[:4] == [12, 11, 7, 8]                                  # diciembre, noviembre, julio y agosto
+    assert por_dia[-1] == 5 and filas[2]["puesto_por_dia"] < 12           # mayo
+
+
+def test_las_rutas_sin_bogota_crecen_mas_rapido_desde_2025(resultado):
+    var = {(f["periodo"], f["anio"], f["tipo_ruta"]): f["variacion_pct"] for f in resultado("17")}
+    for periodo, anio in (("Año completo", 2025), ("Enero a junio", 2026)):
+        assert var[periodo, anio, "Punto a punto"] > var[periodo, anio, "Pasa por Bogota"]
+    assert var["Año completo", 2024, "Punto a punto"] < var["Año completo", 2024, "Pasa por Bogota"]  # antes no era asi
+
+
+def test_el_pronostico_elegido_es_el_de_menor_error_en_2025(resultado):
+    filas = resultado("19")
+
+    def error(trafico, anio, metodo):
+        e = [abs(f["pronostico"] - f["real"]) / f["real"] for f in filas
+             if (f["trafico"], f["anio"], f["metodo"]) == (trafico, anio, metodo)]
+        assert len(e) == 6
+        return sum(e) / 6
+
+    metodos = {f["metodo"] for f in filas}
+    assert len(metodos) == 3
+    for trafico in ("Nacional", "Internacional"):
+        elegido = {f["metodo"] for f in filas if f["elegido"] and f["trafico"] == trafico}
+        assert elegido == {min(metodos, key=lambda m: error(trafico, 2025, m))}
+    # Lo que el README advierte: con un solo año no basta. En 2023 y 2024 gano otro metodo en lo
+    # nacional, y en lo internacional los dos fallaron mas de 10 % en 2024.
+    igual, crecimiento = "Igual al año anterior", "Año anterior x crecimiento ene-jun"
+    assert all(error("Nacional", a, crecimiento) < error("Nacional", a, igual) for a in (2023, 2024))
+    assert all(error("Internacional", 2024, m) > 0.10 for m in (igual, crecimiento))

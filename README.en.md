@@ -14,17 +14,25 @@ Between 2022 and 2025 domestic passengers went from 32.7 to 32.9 million: only 0
 **2. When Viva Air and Ultra Air stopped flying, Avianca and LATAM took the market. Then JetSMART arrived.**
 In 2022 Viva and Ultra had 24.7% of domestic passengers. In the data, Viva reports until February 2023 and Ultra until March. From 2022 to 2023, Avianca and LATAM (with their subsidiaries) went from 62.3% to 77.9%. The HHI concentration index rose from 2,483 to 3,219, and above 2,500 a market is considered highly concentrated. By 2025 JetSMART had 13.5%, Avianca and LATAM were down to 68.7% and the HHI was 2,738.
 
-**3. Almost everything goes through Bogotá, but the routes that are growing don't.**
-69.5% of domestic passengers in 2025 flew a route that starts or ends at El Dorado. Note: Aerocivil counts passengers per flight leg, so someone flying from Cali to Cartagena with a stop in Bogotá counts on both legs. The biggest route is Bogotá - Medellín, with 4.0 million passengers in 2025. On point-to-point routes (for example Medellín - Cartagena or Cali - Cartagena), Viva was the biggest airline: in 2022 it carried 31.7% of their passengers, almost a third. Those routes fell 20.4% between 2022 and 2024. In 2025 they grew 5.2%, while Bogotá routes fell 3.8%.
+**3. Almost everything goes through Bogotá, but since 2025 the other routes have grown faster.**
+69.5% of domestic passengers in 2025 flew a route that starts or ends at El Dorado. Note: Aerocivil counts passengers per flight leg, so someone flying from Cali to Cartagena with a stop in Bogotá counts on both legs. The biggest route is Bogotá - Medellín, with 4.0 million passengers in 2025. On point-to-point routes (for example Medellín - Cartagena or Cali - Cartagena), Viva was the biggest airline: in 2022 it carried 31.7% of their passengers, almost a third. Those routes fell 20.4% between 2022 and 2024. In 2025 they grew 5.2%, while Bogotá routes fell 3.8%. In the first half of 2026 both grew: 7.8% for the routes that skip Bogotá and 5.3% for the ones that don't.
 
-**4. December is the strongest month and February the weakest.**
-With an index where 100 is a normal month, December scores 110.7 on domestic flights and February 88.4 (2022 to 2025 average). So December moves 25% more passengers than February. July and August are the second peak season. If I had to plan capacity or staff, that's where I'd look first.
+**4. December is the strongest month. February looks like the weakest, but that's because it has fewer days.**
+With an index where 100 is a normal month, December scores 110.7 on domestic flights and February 88.4 (2022 to 2025 average). Adding up the whole month, December moves 25% more passengers than February. But December has 31 days and February 28 or 29. Per day the gap drops to 14% (108.7 against 95.3) and the weakest month becomes May, with 92.4. After December, the months with the most passengers per day are November, July and August. If I had to plan capacity or staff, I'd use the per-day index. Note: the dashboard shows the whole-month one.
 
 **5. Air cargo is international, leaves through Bogotá to Miami and peaks in April.**
 85.1% of the tonnes in 2025 flew on international flights. The Bogotá - Miami route alone carried 47.5% of that international cargo. Cargo leaving Colombia peaks in April, with an index of 126.6. The data doesn't say what is shipped, but the peak matches the flower season before Mother's Day. That's a hypothesis, not a fact from the data.
 
 **A simple forecast for the second half of 2026.**
-With the seasonal index of the three previous years and the actual January to June numbers, I built a July to December forecast. First I tested it on 2025, as if I didn't know what happened. For domestic it was off by 3.4% per month on average; for international, by 12.0%. That's because the base years still carry the post-pandemic recovery. So I only trust the domestic one: for July to December 2026 it gives 18.2 million passengers. The calculation is in [sql/19_pronostico.sql](sql/19_pronostico.sql).
+My first version used the seasonal index of the three previous years and the actual January to June numbers. What I hadn't done was compare it with the easiest option: repeating the previous year. I tested three methods on July to December 2025, as if I didn't know what happened, and mine lost. This is the average error per month:
+
+| Method | Domestic | International |
+|---|---|---|
+| Repeat the previous year | **1.9%** | **3.9%** |
+| Previous year times January to June growth | 2.2% | 4.7% |
+| Seasonal index (my first version) | 3.4% | 12.0% |
+
+I kept the one with the lowest error. With it, July to December 2026 gives 17.3 million domestic passengers, the same as 2025. Note: a single test year is little evidence. For domestic, in 2023 and 2024 the second method won (it was off by 6.0% and 4.7%, against 10.1% and 10.8% for repeating the year), and that one gives 18.4 million. So I read it as a range, from 17.3 to 18.4 million, not as a sure number. I don't give a number for international: in 2024 those two methods were off by more than 10%. The calculation is in [sql/19_pronostico.sql](sql/19_pronostico.sql).
 
 One more: on regular domestic flights planes are 81.5% full (2025), based on the seats offered that Aerocivil reports. Adding international flights gives 81.0%, which is the number the dashboard shows when traffic isn't filtered.
 
@@ -72,7 +80,7 @@ Derived data in this repo (the copy in `datos/fuente/`, the CSVs in `resultados/
 1. **Data:** a script downloads both datasets from the datos.gov.co API (no key, 50,000 rows per page, with retries) and checks that every row arrived.
 2. **Cleaning in SQL (DuckDB):** types, 52 rows with no passengers that I count as 0 and flag, cities written two ways ("CALI" and "SANTIAGO DE CALI"), one airline with several names, and routes without direction (Bogotá - Medellín adds both ways).
 3. **Queries:** 10 analysis queries in numbered, commented `.sql` files (including a data quality report and the forecast), with CTEs and window functions (`rank`, `lag`, shares and running totals).
-4. **Tests:** 41 tests that run on GitHub Actions on every change, plus 4 that run on demand against the live API (totals and license). They check that yearly totals match the ones the API itself calculates, that cleaning doesn't lose or duplicate rows and that every number in this README comes from the data.
+4. **Tests:** 44 tests that run on GitHub Actions on every change, plus 4 that run on demand against the live API (totals and license). They check that yearly totals match the ones the API itself calculates, that cleaning doesn't lose or duplicate rows and that every number in this README comes from the data.
 5. **Power BI:** Power Query reads the same copy and cleans it with the same steps. DAX measures and the six pages go on top.
 
 I defined the plan and the questions. The code was written by Claude (AI) and I checked every number against the source.
@@ -114,7 +122,7 @@ To open the dashboard: Power BI Desktop (free). Open `powerbi/vuelos-colombia.pb
 - The data has no fares, delays or cancellations. You can't tell if a route is profitable or how punctual an airline is.
 - It doesn't say what kind of cargo is shipped either. The link between the April peak and flowers is a hypothesis.
 - Routes are between airports. A passenger flying Cali to Madrid through Bogotá may show up as two legs.
-- The forecast is simple on purpose. A model with trend or more years would work better for international.
+- The forecast is simple and I could only test it on three years (2023 to 2025), which still carry the post-pandemic recovery and the exit of Viva and Ultra. For international I'd have to look for another method.
 - The map has no country outline behind it. The Power BI map (Azure Maps) asks you to sign in with an account, so I used a scatter chart with each airport's latitude and longitude. It reads the same and anyone can open it. The frame shows only mainland Colombia: with San Andrés, far to the west, the names on the coast ended up on top of each other.
 
 ## License

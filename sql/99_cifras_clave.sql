@@ -21,13 +21,28 @@ bog as (
     from v_od where trafico = 'Nacional' group by all
 ),
 mensual as (
-    select anio, mes, sum(pasajeros) as p
+    select anio, mes, sum(pasajeros) as p, day(last_day(make_date(anio, mes, 1))) as dias
     from v_od where trafico = 'Nacional' and anio between 2022 and 2025 group by all
 ),
 indice_mes as (
-    select mes, avg(idx) as idx
-    from (select mes, 100.0 * p / avg(p) over (partition by anio) as idx from mensual)
+    select mes, avg(idx) as idx, avg(idx_dia) as idx_dia
+    from (select mes, 100.0 * p / avg(p) over (partition by anio) as idx,
+                 100.0 * (p / dias) / (sum(p) over (partition by anio) / sum(dias) over (partition by anio)) as idx_dia
+          from mensual)
     group by mes
+),
+-- Error promedio por mes de cada metodo del pronostico (sql/19_pronostico.sql)
+error_pron as (
+    select anio, trafico, metodo, avg(100.0 * abs(pronostico - real) / real) as mape
+    from pronostico where real is not null group by all
+),
+pron_2026 as (
+    select metodo, elegido, sum(pronostico) / 1e6 as millones
+    from pronostico where anio = 2026 and trafico = 'Nacional' group by all
+),
+bog_s1 as (
+    select anio, (origen = 'BOG' or destino = 'BOG') as pasa_bog, sum(pasajeros) as p
+    from v_od where trafico = 'Nacional' and anio in (2025, 2026) and mes <= 6 group by all
 ),
 carga_sale as (
     select anio, mes, sum(carga_kg) as kg
@@ -87,11 +102,21 @@ f(clave, valor, decimales) as (
         100.0 * ((select p from bog where anio = 2025 and not pasa_bog) / (select p from bog where anio = 2024 and not pasa_bog) - 1), 1
     union all select 'pasa_por_bogota_variacion_2025_pct',
         100.0 * ((select p from bog where anio = 2025 and pasa_bog) / (select p from bog where anio = 2024 and pasa_bog) - 1), 1
+    union all select 'punto_a_punto_s1_2026_variacion_pct',
+        100.0 * ((select p from bog_s1 where anio = 2026 and not pasa_bog) / (select p from bog_s1 where anio = 2025 and not pasa_bog) - 1), 1
+    union all select 'pasa_por_bogota_s1_2026_variacion_pct',
+        100.0 * ((select p from bog_s1 where anio = 2026 and pasa_bog) / (select p from bog_s1 where anio = 2025 and pasa_bog) - 1), 1
     -- 4. Temporadas (indice 100 = mes normal, promedio 2022-2025)
     union all select 'indice_diciembre_nacional', (select idx from indice_mes where mes = 12), 1
     union all select 'indice_febrero_nacional', (select idx from indice_mes where mes = 2), 1
     union all select 'diciembre_contra_febrero_pct',
         100.0 * ((select idx from indice_mes where mes = 12) / (select idx from indice_mes where mes = 2) - 1), 0
+    -- lo mismo por dia, porque febrero tiene 28 o 29 dias y diciembre 31
+    union all select 'indice_por_dia_diciembre_nacional', (select idx_dia from indice_mes where mes = 12), 1
+    union all select 'indice_por_dia_febrero_nacional', (select idx_dia from indice_mes where mes = 2), 1
+    union all select 'indice_por_dia_mayo_nacional', (select idx_dia from indice_mes where mes = 5), 1
+    union all select 'diciembre_contra_febrero_por_dia_pct',
+        100.0 * ((select idx_dia from indice_mes where mes = 12) / (select idx_dia from indice_mes where mes = 2) - 1), 0
     -- 5. Carga
     union all select 'carga_internacional_2025_pct',
         100.0 * (select sum(carga_kg) from v_od where anio = 2025 and trafico = 'Internacional')
@@ -109,12 +134,19 @@ f(clave, valor, decimales) as (
     union all select 'nacional_s1_2026_variacion_pct',
         100.0 * ((select sum(pasajeros) from v_od where trafico = 'Nacional' and anio = 2026 and mes <= 6)
                / (select sum(pasajeros) from v_od where trafico = 'Nacional' and anio = 2025 and mes <= 6) - 1), 1
-    union all select 'pronostico_error_nacional_pct',
-        (select avg(100.0 * abs(pronostico - real) / real) from pronostico where anio = 2025 and trafico = 'Nacional'), 1
-    union all select 'pronostico_error_internacional_pct',
-        (select avg(100.0 * abs(pronostico - real) / real) from pronostico where anio = 2025 and trafico = 'Internacional'), 1
-    union all select 'pronostico_nacional_s2_2026_millones',
-        (select sum(pronostico) from pronostico where anio = 2026 and trafico = 'Nacional') / 1e6, 1
+    union all select 'error_igual_nacional_2025_pct', (select mape from error_pron where anio = 2025 and trafico = 'Nacional' and metodo = 'Igual al año anterior'), 1
+    union all select 'error_crecimiento_nacional_2025_pct', (select mape from error_pron where anio = 2025 and trafico = 'Nacional' and metodo = 'Año anterior x crecimiento ene-jun'), 1
+    union all select 'error_indice_nacional_2025_pct', (select mape from error_pron where anio = 2025 and trafico = 'Nacional' and metodo = 'Indice de temporada'), 1
+    union all select 'error_igual_internacional_2025_pct', (select mape from error_pron where anio = 2025 and trafico = 'Internacional' and metodo = 'Igual al año anterior'), 1
+    union all select 'error_crecimiento_internacional_2025_pct', (select mape from error_pron where anio = 2025 and trafico = 'Internacional' and metodo = 'Año anterior x crecimiento ene-jun'), 1
+    union all select 'error_indice_internacional_2025_pct', (select mape from error_pron where anio = 2025 and trafico = 'Internacional' and metodo = 'Indice de temporada'), 1
+    union all select 'error_igual_nacional_2023_pct', (select mape from error_pron where anio = 2023 and trafico = 'Nacional' and metodo = 'Igual al año anterior'), 1
+    union all select 'error_crecimiento_nacional_2023_pct', (select mape from error_pron where anio = 2023 and trafico = 'Nacional' and metodo = 'Año anterior x crecimiento ene-jun'), 1
+    union all select 'error_igual_nacional_2024_pct', (select mape from error_pron where anio = 2024 and trafico = 'Nacional' and metodo = 'Igual al año anterior'), 1
+    union all select 'error_crecimiento_nacional_2024_pct', (select mape from error_pron where anio = 2024 and trafico = 'Nacional' and metodo = 'Año anterior x crecimiento ene-jun'), 1
+    union all select 'pronostico_nacional_s2_2026_millones', (select millones from pron_2026 where elegido), 1
+    union all select 'pronostico_nacional_s2_2026_con_crecimiento_millones',
+        (select millones from pron_2026 where metodo = 'Año anterior x crecimiento ene-jun'), 1
 )
 select clave, round(valor, decimales) as valor, decimales
 from f;

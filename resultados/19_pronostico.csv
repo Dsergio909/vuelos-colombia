@@ -1,25 +1,121 @@
-tipo,anio,mes,trafico,pronostico,real,error_pct
-Prueba con 2025,2025,7,Nacional,2841941.0,2895426,-1.8
-Prueba con 2025,2025,8,Nacional,2829362.0,2861556,-1.1
-Prueba con 2025,2025,9,Nacional,2639098.0,2707554,-2.5
-Prueba con 2025,2025,10,Nacional,2721898.0,2881760,-5.5
-Prueba con 2025,2025,11,Nacional,2755766.0,2898472,-4.9
-Prueba con 2025,2025,12,Nacional,2959707.0,3087910,-4.2
-Prueba con 2025,2025,7,Internacional,2481472.0,2271571,9.2
-Prueba con 2025,2025,8,Internacional,2424448.0,2201506,10.1
-Prueba con 2025,2025,9,Internacional,2173668.0,1931654,12.5
-Prueba con 2025,2025,10,Internacional,2283929.0,2080700,9.8
-Prueba con 2025,2025,11,Internacional,2297628.0,1933337,18.8
-Prueba con 2025,2025,12,Internacional,2544148.0,2286845,11.3
-Pronostico 2026,2026,7,Nacional,3012800.0,,
-Pronostico 2026,2026,8,Nacional,3032517.0,,
-Pronostico 2026,2026,9,Nacional,2841007.0,,
-Pronostico 2026,2026,10,Nacional,2955159.0,,
-Pronostico 2026,2026,11,Nacional,3050188.0,,
-Pronostico 2026,2026,12,Nacional,3266356.0,,
-Pronostico 2026,2026,7,Internacional,2506362.0,,
-Pronostico 2026,2026,8,Internacional,2451097.0,,
-Pronostico 2026,2026,9,Internacional,2172812.0,,
-Pronostico 2026,2026,10,Internacional,2281884.0,,
-Pronostico 2026,2026,11,Internacional,2257393.0,,
-Pronostico 2026,2026,12,Internacional,2569894.0,,
+tipo,anio,mes,trafico,metodo,elegido,pronostico,real,error_pct
+Prueba con 2023,2023,7,Nacional,Año anterior x crecimiento ene-jun,false,2644092.0,2563324,3.2
+Prueba con 2023,2023,8,Nacional,Año anterior x crecimiento ene-jun,false,2530855.0,2575714,-1.7
+Prueba con 2023,2023,9,Nacional,Año anterior x crecimiento ene-jun,false,2363381.0,2385087,-0.9
+Prueba con 2023,2023,10,Nacional,Año anterior x crecimiento ene-jun,false,2453435.0,2392372,2.6
+Prueba con 2023,2023,11,Nacional,Año anterior x crecimiento ene-jun,false,2320841.0,2683858,-13.5
+Prueba con 2023,2023,12,Nacional,Año anterior x crecimiento ene-jun,false,2494498.0,2913408,-14.4
+Prueba con 2023,2023,7,Nacional,Igual al año anterior,true,2985518.0,2563324,16.5
+Prueba con 2023,2023,8,Nacional,Igual al año anterior,true,2857659.0,2575714,10.9
+Prueba con 2023,2023,9,Nacional,Igual al año anterior,true,2668559.0,2385087,11.9
+Prueba con 2023,2023,10,Nacional,Igual al año anterior,true,2770241.0,2392372,15.8
+Prueba con 2023,2023,11,Nacional,Igual al año anterior,true,2620526.0,2683858,-2.4
+Prueba con 2023,2023,12,Nacional,Igual al año anterior,true,2816607.0,2913408,-3.3
+Prueba con 2023,2023,7,Internacional,Año anterior x crecimiento ene-jun,false,1874080.0,1927945,-2.8
+Prueba con 2023,2023,8,Internacional,Año anterior x crecimiento ene-jun,false,1811741.0,1873505,-3.3
+Prueba con 2023,2023,9,Internacional,Año anterior x crecimiento ene-jun,false,1645152.0,1667091,-1.3
+Prueba con 2023,2023,10,Internacional,Año anterior x crecimiento ene-jun,false,1771598.0,1736496,2.0
+Prueba con 2023,2023,11,Internacional,Año anterior x crecimiento ene-jun,false,1739132.0,1783805,-2.5
+Prueba con 2023,2023,12,Internacional,Año anterior x crecimiento ene-jun,false,1887536.0,1969287,-4.2
+Prueba con 2023,2023,7,Internacional,Igual al año anterior,true,1460209.0,1927945,-24.3
+Prueba con 2023,2023,8,Internacional,Igual al año anterior,true,1411637.0,1873505,-24.7
+Prueba con 2023,2023,9,Internacional,Igual al año anterior,true,1281837.0,1667091,-23.1
+Prueba con 2023,2023,10,Internacional,Igual al año anterior,true,1380359.0,1736496,-20.5
+Prueba con 2023,2023,11,Internacional,Igual al año anterior,true,1355063.0,1783805,-24.0
+Prueba con 2023,2023,12,Internacional,Igual al año anterior,true,1470693.0,1969287,-25.3
+Prueba con 2024,2024,7,Nacional,Año anterior x crecimiento ene-jun,false,2870158.0,2877848,-0.3
+Prueba con 2024,2024,8,Nacional,Año anterior x crecimiento ene-jun,false,2884031.0,2955050,-2.4
+Prueba con 2024,2024,9,Nacional,Año anterior x crecimiento ene-jun,false,2670585.0,2772732,-3.7
+Prueba con 2024,2024,10,Nacional,Año anterior x crecimiento ene-jun,false,2678742.0,2917149,-8.2
+Prueba con 2024,2024,11,Nacional,Año anterior x crecimiento ene-jun,false,3005120.0,2847435,5.5
+Prueba con 2024,2024,12,Nacional,Año anterior x crecimiento ene-jun,false,3262147.0,3021323,8.0
+Prueba con 2024,2024,7,Nacional,Igual al año anterior,true,2563324.0,2877848,-10.9
+Prueba con 2024,2024,8,Nacional,Igual al año anterior,true,2575714.0,2955050,-12.8
+Prueba con 2024,2024,9,Nacional,Igual al año anterior,true,2385087.0,2772732,-14.0
+Prueba con 2024,2024,10,Nacional,Igual al año anterior,true,2392372.0,2917149,-18.0
+Prueba con 2024,2024,11,Nacional,Igual al año anterior,true,2683858.0,2847435,-5.7
+Prueba con 2024,2024,12,Nacional,Igual al año anterior,true,2913408.0,3021323,-3.6
+Prueba con 2024,2024,7,Internacional,Año anterior x crecimiento ene-jun,false,2413646.0,2128222,13.4
+Prueba con 2024,2024,8,Internacional,Año anterior x crecimiento ene-jun,false,2345491.0,2114250,10.9
+Prueba con 2024,2024,9,Internacional,Año anterior x crecimiento ene-jun,false,2087076.0,1885613,10.7
+Prueba con 2024,2024,10,Internacional,Año anterior x crecimiento ene-jun,false,2173966.0,1947853,11.6
+Prueba con 2024,2024,11,Internacional,Año anterior x crecimiento ene-jun,false,2233193.0,1967440,13.5
+Prueba con 2024,2024,12,Internacional,Año anterior x crecimiento ene-jun,false,2465403.0,2231051,10.5
+Prueba con 2024,2024,7,Internacional,Igual al año anterior,true,1927945.0,2128222,-9.4
+Prueba con 2024,2024,8,Internacional,Igual al año anterior,true,1873505.0,2114250,-11.4
+Prueba con 2024,2024,9,Internacional,Igual al año anterior,true,1667091.0,1885613,-11.6
+Prueba con 2024,2024,10,Internacional,Igual al año anterior,true,1736496.0,1947853,-10.9
+Prueba con 2024,2024,11,Internacional,Igual al año anterior,true,1783805.0,1967440,-9.3
+Prueba con 2024,2024,12,Internacional,Igual al año anterior,true,1969287.0,2231051,-11.7
+Prueba con 2025,2025,7,Nacional,Año anterior x crecimiento ene-jun,false,2816991.0,2895426,-2.7
+Prueba con 2025,2025,8,Nacional,Año anterior x crecimiento ene-jun,false,2892560.0,2861556,1.1
+Prueba con 2025,2025,9,Nacional,Año anterior x crecimiento ene-jun,false,2714098.0,2707554,0.2
+Prueba con 2025,2025,10,Nacional,Año anterior x crecimiento ene-jun,false,2855461.0,2881760,-0.9
+Prueba con 2025,2025,11,Nacional,Año anterior x crecimiento ene-jun,false,2787221.0,2898472,-3.8
+Prueba con 2025,2025,12,Nacional,Año anterior x crecimiento ene-jun,false,2957432.0,3087910,-4.2
+Prueba con 2025,2025,7,Nacional,Igual al año anterior,true,2877848.0,2895426,-0.6
+Prueba con 2025,2025,8,Nacional,Igual al año anterior,true,2955050.0,2861556,3.3
+Prueba con 2025,2025,9,Nacional,Igual al año anterior,true,2772732.0,2707554,2.4
+Prueba con 2025,2025,10,Nacional,Igual al año anterior,true,2917149.0,2881760,1.2
+Prueba con 2025,2025,11,Nacional,Igual al año anterior,true,2847435.0,2898472,-1.8
+Prueba con 2025,2025,12,Nacional,Igual al año anterior,true,3021323.0,3087910,-2.2
+Prueba con 2025,2025,7,Nacional,Indice de temporada,false,2841941.0,2895426,-1.8
+Prueba con 2025,2025,8,Nacional,Indice de temporada,false,2829362.0,2861556,-1.1
+Prueba con 2025,2025,9,Nacional,Indice de temporada,false,2639098.0,2707554,-2.5
+Prueba con 2025,2025,10,Nacional,Indice de temporada,false,2721898.0,2881760,-5.5
+Prueba con 2025,2025,11,Nacional,Indice de temporada,false,2755766.0,2898472,-4.9
+Prueba con 2025,2025,12,Nacional,Indice de temporada,false,2959707.0,3087910,-4.2
+Prueba con 2025,2025,7,Internacional,Año anterior x crecimiento ene-jun,false,2303316.0,2271571,1.4
+Prueba con 2025,2025,8,Internacional,Año anterior x crecimiento ene-jun,false,2288194.0,2201506,3.9
+Prueba con 2025,2025,9,Internacional,Año anterior x crecimiento ene-jun,false,2040747.0,1931654,5.6
+Prueba con 2025,2025,10,Internacional,Año anterior x crecimiento ene-jun,false,2108107.0,2080700,1.3
+Prueba con 2025,2025,11,Internacional,Año anterior x crecimiento ene-jun,false,2129306.0,1933337,10.1
+Prueba con 2025,2025,12,Internacional,Año anterior x crecimiento ene-jun,false,2414605.0,2286845,5.6
+Prueba con 2025,2025,7,Internacional,Igual al año anterior,true,2128222.0,2271571,-6.3
+Prueba con 2025,2025,8,Internacional,Igual al año anterior,true,2114250.0,2201506,-4.0
+Prueba con 2025,2025,9,Internacional,Igual al año anterior,true,1885613.0,1931654,-2.4
+Prueba con 2025,2025,10,Internacional,Igual al año anterior,true,1947853.0,2080700,-6.4
+Prueba con 2025,2025,11,Internacional,Igual al año anterior,true,1967440.0,1933337,1.8
+Prueba con 2025,2025,12,Internacional,Igual al año anterior,true,2231051.0,2286845,-2.4
+Prueba con 2025,2025,7,Internacional,Indice de temporada,false,2481472.0,2271571,9.2
+Prueba con 2025,2025,8,Internacional,Indice de temporada,false,2424448.0,2201506,10.1
+Prueba con 2025,2025,9,Internacional,Indice de temporada,false,2173668.0,1931654,12.5
+Prueba con 2025,2025,10,Internacional,Indice de temporada,false,2283929.0,2080700,9.8
+Prueba con 2025,2025,11,Internacional,Indice de temporada,false,2297628.0,1933337,18.8
+Prueba con 2025,2025,12,Internacional,Indice de temporada,false,2544148.0,2286845,11.3
+Pronostico 2026,2026,7,Nacional,Año anterior x crecimiento ene-jun,false,3071114.0,,
+Pronostico 2026,2026,8,Nacional,Año anterior x crecimiento ene-jun,false,3035189.0,,
+Pronostico 2026,2026,9,Nacional,Año anterior x crecimiento ene-jun,false,2871842.0,,
+Pronostico 2026,2026,10,Nacional,Año anterior x crecimiento ene-jun,false,3056619.0,,
+Pronostico 2026,2026,11,Nacional,Año anterior x crecimiento ene-jun,false,3074345.0,,
+Pronostico 2026,2026,12,Nacional,Año anterior x crecimiento ene-jun,false,3275277.0,,
+Pronostico 2026,2026,7,Nacional,Igual al año anterior,true,2895426.0,,
+Pronostico 2026,2026,8,Nacional,Igual al año anterior,true,2861556.0,,
+Pronostico 2026,2026,9,Nacional,Igual al año anterior,true,2707554.0,,
+Pronostico 2026,2026,10,Nacional,Igual al año anterior,true,2881760.0,,
+Pronostico 2026,2026,11,Nacional,Igual al año anterior,true,2898472.0,,
+Pronostico 2026,2026,12,Nacional,Igual al año anterior,true,3087910.0,,
+Pronostico 2026,2026,7,Nacional,Indice de temporada,false,3012800.0,,
+Pronostico 2026,2026,8,Nacional,Indice de temporada,false,3032517.0,,
+Pronostico 2026,2026,9,Nacional,Indice de temporada,false,2841007.0,,
+Pronostico 2026,2026,10,Nacional,Indice de temporada,false,2955159.0,,
+Pronostico 2026,2026,11,Nacional,Indice de temporada,false,3050188.0,,
+Pronostico 2026,2026,12,Nacional,Indice de temporada,false,3266356.0,,
+Pronostico 2026,2026,7,Internacional,Año anterior x crecimiento ene-jun,false,2381708.0,,
+Pronostico 2026,2026,8,Internacional,Año anterior x crecimiento ene-jun,false,2308245.0,,
+Pronostico 2026,2026,9,Internacional,Año anterior x crecimiento ene-jun,false,2025310.0,,
+Pronostico 2026,2026,10,Internacional,Año anterior x crecimiento ene-jun,false,2181582.0,,
+Pronostico 2026,2026,11,Internacional,Año anterior x crecimiento ene-jun,false,2027074.0,,
+Pronostico 2026,2026,12,Internacional,Año anterior x crecimiento ene-jun,false,2397722.0,,
+Pronostico 2026,2026,7,Internacional,Igual al año anterior,true,2271571.0,,
+Pronostico 2026,2026,8,Internacional,Igual al año anterior,true,2201506.0,,
+Pronostico 2026,2026,9,Internacional,Igual al año anterior,true,1931654.0,,
+Pronostico 2026,2026,10,Internacional,Igual al año anterior,true,2080700.0,,
+Pronostico 2026,2026,11,Internacional,Igual al año anterior,true,1933337.0,,
+Pronostico 2026,2026,12,Internacional,Igual al año anterior,true,2286845.0,,
+Pronostico 2026,2026,7,Internacional,Indice de temporada,false,2506362.0,,
+Pronostico 2026,2026,8,Internacional,Indice de temporada,false,2451097.0,,
+Pronostico 2026,2026,9,Internacional,Indice de temporada,false,2172812.0,,
+Pronostico 2026,2026,10,Internacional,Indice de temporada,false,2281884.0,,
+Pronostico 2026,2026,11,Internacional,Indice de temporada,false,2257393.0,,
+Pronostico 2026,2026,12,Internacional,Indice de temporada,false,2569894.0,,
