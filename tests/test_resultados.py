@@ -55,13 +55,28 @@ def test_todos_los_controles_de_calidad_pasan(resultado):
     assert not malos, malos
 
 
-def test_por_dia_febrero_no_es_el_mes_mas_flojo(resultado):
-    """El README dice que en lo nacional febrero sale ultimo solo porque tiene menos dias."""
-    filas = {f["mes"]: f for f in resultado("12") if f["trafico"] == "Nacional"}
-    assert filas[12]["puesto"] == 1 and filas[2]["puesto"] == 12          # mes completo
-    por_dia = sorted(filas, key=lambda m: filas[m]["puesto_por_dia"])
-    assert por_dia[:4] == [12, 11, 7, 8]                                  # diciembre, noviembre, julio y agosto
-    assert por_dia[-1] == 5 and filas[2]["puesto_por_dia"] < 12           # mayo
+def test_de_febrero_a_mayo_es_la_parte_floja(resultado, con):
+    """Lo que dice el punto 4 del README: diciembre arriba, febrero a mayo abajo, y el mas flojo cambia segun el año."""
+    for trafico in ("Nacional", "Internacional"):
+        filas = {f["mes"]: f for f in resultado("12") if f["trafico"] == trafico}
+        for puesto in ("puesto", "puesto_por_dia"):                       # mes completo y por dia
+            orden = sorted(filas, key=lambda m: filas[m][puesto])
+            assert orden[0] == 12 and set(orden[-4:]) == {2, 3, 4, 5}
+            assert {7, 8} <= set(orden[1:4])                              # julio y agosto, segunda temporada
+        assert filas[2]["puesto"] == 12
+        if trafico == "Nacional":
+            por_dia = [filas[m]["indice_por_dia"] for m in (2, 3, 4, 5)]
+            assert (min(por_dia), max(por_dia)) == (92.4, 95.3)           # quedan parecidos
+        else:
+            assert filas[2]["puesto_por_dia"] == 12 and filas[2]["indice_por_dia"] == 86.8
+
+    # Año por año, en lo nacional: un solo año no basta para decir cual es el mas flojo
+    por_dia = {(a, m): p for a, m, p in con.execute(
+        "select anio, mes, sum(pasajeros) / day(last_day(make_date(anio, mes, 1))) from v_od "
+        "where trafico = 'Nacional' and anio between 2022 and 2025 group by anio, mes").fetchall()}
+    orden = {a: sorted(range(1, 13), key=lambda m: por_dia[a, m]) for a in range(2022, 2026)}
+    assert {a: o[0] for a, o in orden.items()} == {2022: 2, 2023: 4, 2024: 2, 2025: 5}
+    assert 11 in orden[2022][:3]                                          # noviembre de 2022 fue flojo
 
 
 def test_las_rutas_sin_bogota_crecen_mas_rapido_desde_2025(resultado):
